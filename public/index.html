@@ -1,83 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anonymous Chat</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div id="app">
-    <div id="login-view" class="view active">
-      <div class="card">
-        <h1>Anonymous Chat</h1>
-        <p>Enter a username to start chatting</p>
-        <input type="text" id="username-input" placeholder="Username" maxlength="20">
-        <button id="join-btn" class="btn primary">Join Chat</button>
-      </div>
-    </div>
-
-    <div id="menu-view" class="view">
-      <div class="card">
-        <div class="menu-header">
-          <h2>Welcome, <span id="display-name"></span></h2>
-          <small>ID: <span id="user-id"></span></small>
-        </div>
-        <div class="menu-actions">
-          <button id="create-chat-btn" class="btn primary">+ New Chat</button>
-          <button id="create-group-btn" class="btn">+ New Group</button>
-          <div class="join-row">
-            <input type="text" id="join-room-input" placeholder="Enter Room ID">
-            <button id="join-room-btn" class="btn">Join</button>
-          </div>
-        </div>
-        <div id="room-list">
-          <h3>Your Rooms</h3>
-          <div id="rooms-container"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="chat-view" class="view">
-      <div class="chat-layout">
-        <div class="chat-sidebar">
-          <button id="back-btn" class="btn small">← Rooms</button>
-          <button id="leave-btn" class="btn small" style="margin-top:4px;background:#da3633;border-color:#da3633;color:#fff;">Leave Room</button>
-          <div class="room-info">
-            <h3 id="chat-room-id"></h3>
-            <p id="chat-room-type"></p>
-          </div>
-          <div class="user-list">
-            <h4>Online (<span id="user-count">0</span>)</h4>
-            <div id="users-container"></div>
-          </div>
-        </div>
-        <div class="chat-main">
-          <div id="messages-container"></div>
-          <div class="chat-input-area">
-            <label class="img-btn" title="Send Image">
-              <input type="file" id="image-input" accept="image/*">
-              📷
-            </label>
-            <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
-            <button id="send-btn" class="btn primary">Send</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="waiting-view" class="view">
-      <div class="card waiting-card">
-        <div class="spinner"></div>
-        <h2>Room Full</h2>
-        <p>You are in the waiting queue.</p>
-        <p>Position: <span id="queue-position">0</span></p>
-        <button id="leave-queue-btn" class="btn">Leave Queue</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat-on-go</title>
+    <script type="module" crossorigin src="/assets/index-CDc6gRjg.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DiB-haI2.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
 </html>
