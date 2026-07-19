@@ -1,9 +1,9 @@
 # ---- Frontend build ----
-FROM denoland/deno:1.41.0 AS frontend
+FROM denoland/deno:2.9.3 AS frontend
 
 WORKDIR /src/frontend
 
-COPY frontend/deno.json frontend/tailwind.config.js ./
+COPY frontend/deno.json frontend/deno.lock frontend/tailwind.config.js ./
 COPY frontend/src/ ./src/
 COPY frontend/index.html ./
 COPY frontend/build.ts ./

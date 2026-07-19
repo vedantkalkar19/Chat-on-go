@@ -20,7 +20,7 @@ A lightweight, real-time anonymous chat application built with **Go** (WebSocket
 |--------------|----------------------------------------|
 | Backend      | Go 1.21+                               |
 | WebSocket    | Gorilla WebSocket v1.5.3               |
-| Frontend     | Deno + TypeScript + Tailwind CSS        |
+| Frontend     | Deno 2.x + TypeScript + Tailwind CSS    |
 | Desktop      | Tauri v1 (Rust + Vue 3)                |
 | Transport    | WebSocket (ws://)                      |
 | Container    | Docker (multi-stage build)             |
@@ -29,7 +29,7 @@ A lightweight, real-time anonymous chat application built with **Go** (WebSocket
 ## Prerequisites
 
 - **Go** 1.21+
-- **Deno** 1.41+ (for building the frontend)
+- **Deno** 2.x (for building the frontend)
 - **Rust toolchain** (only for the Tauri desktop app)
 - **Docker** (optional, for containerized deployment)
 
