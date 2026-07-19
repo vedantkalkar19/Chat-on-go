@@ -4,10 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chat-on-go</title>
-    <script type="module" crossorigin src="/assets/index-CDc6gRjg.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DiB-haI2.css">
+    <link rel="stylesheet" href="/style.css" />
   </head>
-  <body>
+  <body class="min-h-screen bg-[#0d1117] text-gray-200">
     <div id="app"></div>
+    <div
+      id="toast"
+      class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 bg-[#21262d] border border-[#30363d] text-gray-200 px-6 py-3 rounded-lg shadow-lg text-sm z-50 transition-all duration-300"
+    >
+      <span id="toast-msg"></span>
+    </div>
+    <script type="module" src="/app.js"></script>
   </body>
 </html>

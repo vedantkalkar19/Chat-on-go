@@ -1,13 +1,14 @@
 # ---- Frontend build ----
-FROM node:20-alpine AS frontend
+FROM denoland/deno:1.41.0 AS frontend
 
 WORKDIR /src/frontend
 
-COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci
+COPY frontend/deno.json frontend/tailwind.config.js ./
+COPY frontend/src/ ./src/
+COPY frontend/index.html ./
+COPY frontend/build.ts ./
 
-COPY frontend/ ./
-RUN npm run build
+RUN deno task build
 
 # ---- Backend build ----
 FROM golang:1.22-alpine AS backend

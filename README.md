@@ -1,6 +1,6 @@
 # Chat-on-go
 
-A lightweight, real-time anonymous chat application built with **Go** (WebSocket backend) and **Vue 3** (frontend). No sign-up required — just pick a username and start chatting. Also available as a **Tauri desktop app**.
+A lightweight, real-time anonymous chat application built with **Go** (WebSocket backend) and **TypeScript** (frontend). No sign-up required — just pick a username and start chatting. Also available as a **Tauri desktop app**.
 
 ## Features
 
@@ -20,19 +20,30 @@ A lightweight, real-time anonymous chat application built with **Go** (WebSocket
 |--------------|----------------------------------------|
 | Backend      | Go 1.21+                               |
 | WebSocket    | Gorilla WebSocket v1.5.3               |
-| Frontend     | Vue 3 + Vite + Tailwind CSS            |
+| Frontend     | Deno + TypeScript + Tailwind CSS        |
 | Desktop      | Tauri v1 (Rust + Vue 3)                |
 | Transport    | WebSocket (ws://)                      |
 | Container    | Docker (multi-stage build)             |
 | Database     | None (in-memory)                       |
+
+## Prerequisites
+
+- **Go** 1.21+
+- **Deno** 1.41+ (for building the frontend)
+- **Rust toolchain** (only for the Tauri desktop app)
+- **Docker** (optional, for containerized deployment)
 
 ## Quick Start
 
 ### Web
 
 ```bash
+# Build the frontend (requires Deno)
+cd frontend
+deno task build
+
 # Start the backend
-cd backend
+cd ../backend
 go build -o chat-server .
 ./chat-server
 # Open http://localhost:8080
@@ -57,9 +68,8 @@ docker run -p 8080:8080 chat-on-go
 
 ```bash
 cd frontend
-npm install
-npm run dev          # Vite dev server at http://localhost:5173
-npm run build        # outputs to ../public/
+deno task dev            # builds to ../public/
+deno task build          # same as above (production build)
 ```
 
 ## Project Structure
@@ -70,19 +80,21 @@ npm run build        # outputs to ../public/
 │   ├── hub.go               # Core logic: Hub, Room, User management
 │   ├── go.mod
 │   └── go.sum
-├── frontend/                # Vite + Vue 3 web frontend (source)
+├── frontend/                # Deno + TypeScript web frontend (source)
 │   ├── src/
-│   │   ├── App.vue
-│   │   ├── composables/
-│   │   │   └── useWebSocket.js    # Shared WebSocket store
-│   │   └── components/
-│   │       ├── LoginView.vue
-│   │       ├── MenuView.vue
-│   │       ├── ChatView.vue
-│   │       └── WaitingView.vue
+│   │   ├── main.ts              # App entry point + view router
+│   │   ├── state.ts             # Shared WebSocket store
+│   │   ├── style.css
+│   │   └── views/
+│   │       ├── login.ts
+│   │       ├── menu.ts
+│   │       ├── chat.ts
+│   │       └── waiting.ts
 │   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
+│   ├── build.ts             # Deno build script (bundles to ../public/)
+│   ├── deno.json
+│   ├── tailwind.config.js
+│   └── deno.lock
 ├── desktop/                 # Tauri desktop app (source)
 │   ├── src/                 # Vue 3 frontend (minimal theme)
 │   │   ├── components/
@@ -95,6 +107,8 @@ npm run build        # outputs to ../public/
 │   └── package.json
 ├── public/                  # Built frontend (served by backend)
 │   ├── index.html
+│   ├── app.js
+│   ├── style.css
 │   └── assets/
 ├── Dockerfile
 └── README.md

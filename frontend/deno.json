@@ -1,0 +1,10 @@
+{
+  "tasks": {
+    "dev": "deno run --allow-all build.ts",
+    "build": "deno run --allow-all build.ts"
+  },
+  "compilerOptions": {
+    "strict": true,
+    "lib": ["dom", "dom.iterable", "esnext"]
+  }
+}
