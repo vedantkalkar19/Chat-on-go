@@ -1,6 +1,8 @@
 # ---- Frontend build ----
 FROM denoland/deno:2.9.3 AS frontend
 
+RUN apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /src/frontend
 
 COPY frontend/deno.json frontend/deno.lock frontend/tailwind.config.js ./
